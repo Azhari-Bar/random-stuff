@@ -1,0 +1,29 @@
+﻿
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Private keys and certificates
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+
+# Secret credentials
+credentials.json
+secrets.json
+service-account*.json
+*firebase-adminsdk*.json
+
+# Local configuration
+google-services.json
+GoogleService-Info.plist
+
+# Dependencies and cache
+node_modules/
+vendor/
+.dart_tool/
+__pycache__/

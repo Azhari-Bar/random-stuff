@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Data Mahasiswa</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            text-align: center;
+        }
+        .container {
+            width: 400px;
+            margin: 20px auto;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            background-color: #fff;
+            box-shadow: 2px 2px 12px rgba(0, 0, 0, 0.1);
+        }
+        label {
+            font-weight: bold;
+            display: block;
+            margin-top: 10px;
+            text-align: left;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 8px;
+            margin: 5px 0;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        .radio-group, .checkbox-group {
+            display: flex;
+            gap: 10px;
+            margin: 5px 0;
+        }
+        .buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        input[type="submit"], input[type="reset"] {
+            background-color: #007BFF;
+            color: white;
+            border: none;
+            cursor: pointer;
+            padding: 8px;
+            width: 100%;
+        }
+        input[type="reset"] {
+            background-color: #dc3545;
+        }
+        input[type="submit"]:hover {
+            background-color: #0056b3;
+        }
+        input[type="reset"]:hover {
+            background-color: #c82333;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Data Mahasiswa</h2>
+    <form action="#" method="post">
+        <label for="nim">NIM:</label>
+        <input type="text" id="nim" name="nim" required>
+
+        <label for="nama">Nama:</label>
+        <input type="text" id="nama" name="nama" required>
+
+        <label for="tgl_lahir">Tgl Lahir (dd-mm-yyyy):</label>
+        <input type="date" id="tgl_lahir" name="tgl_lahir" required>
+
+        <label>Jenis Kelamin:</label>
+        <div class="radio-group">
+            <input type="radio" id="laki" name="gender" value="Laki-Laki" required>
+            <label for="laki">Laki-Laki</label>
+            <input type="radio" id="perempuan" name="gender" value="Perempuan">
+            <label for="perempuan">Perempuan</label>
+        </div>
+
+        <label for="alamat">Alamat di Bandung:</label>
+        <textarea id="alamat" name="alamat" rows="3"></textarea>
+
+        <label for="tinggal">Tinggal di:</label>
+        <select id="tinggal" name="tinggal" required>
+            <option value="">--pilih--</option>
+            <option value="kos">Kos/Kontrakan</option>
+            <option value="saudara">Rumah Saudara</option>
+            <option value="orang_tua">Rumah Orang Tua</option>
+        </select>
+
+        <label>Pilih 2 hobi yang paling disukai:</label>
+        <div class="checkbox-group">
+            <input type="checkbox" id="science" name="hobi" value="Science">
+            <label for="science">Science</label>
+            <input type="checkbox" id="technology" name="hobi" value="Technology">
+            <label for="technology">Technology</label>
+        </div>
+        <div class="checkbox-group">
+            <input type="checkbox" id="art" name="hobi" value="Art">
+            <label for="art">Art</label>
+            <input type="checkbox" id="sport" name="hobi" value="Sport">
+            <label for="sport">Sport</label>
+        </div>
+
+        <div class="buttons">
+            <input type="submit" value="Submit">
+            <input type="reset" value="Reset">
+        </div>
+    </form>
+</div>
+
+<script>
+    document.getElementById("tgl_lahir").addEventListener("change", function() {
+        let input = this.value;
+        let date = new Date(input);
+        if (!isNaN(date.getTime())) {
+            let formattedDate = ("0" + date.getDate()).slice(-2) + "-" + 
+                                ("0" + (date.getMonth() + 1)).slice(-2) + "-" + 
+                                date.getFullYear();
+            this.value = formattedDate;
+        }
+    });
+</script>
+
+</body>
+</html>

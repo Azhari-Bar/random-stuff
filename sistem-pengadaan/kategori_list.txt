@@ -1,0 +1,36 @@
+=== DAFTAR KATEGORI BARANG YANG TERSEDIA ===
+
+Berikut adalah 16 kategori barang yang sudah tersedia dalam sistem:
+
+1. ALAT LISTRIK
+2. ALAT TULIS KANTOR
+3. KERTAS DAN COVER
+4. ALAT/BAHAN UNTUK KEG. KANTOR LAINNYA
+5. BAHAN BAKAR DAN PELUMAS
+6. BELANJA BAHAN BANGUNAN & KONTRUKSI
+7. BAHAN CETAK
+8. BAHAN KOMPUTER
+9. BAHAN LAINNYA
+10. BENDA POS
+11. ISI TABUNG GAS
+12. NATURA
+13. OBAT
+14. PERABOTAN KANTOR
+15. PERLENGKAPAN DINAS
+16. SUKU CADANG ALAT ANGKUT
+
+=== STATUS IMPLEMENTASI ===
+
+✅ Semua 16 kategori yang diminta sudah diimplementasikan dalam:
+   - Model Barang.java (enum Kategori)
+   - Database schema (pengadaan_pu.sql)
+   - Aplikasi JavaFX sudah berjalan dengan sukses
+
+=== CARA MENGGUNAKAN ===
+
+1. Kategori ini dapat digunakan saat menambah barang baru
+2. Kategori tersimpan sebagai enum dalam model Barang
+3. Database sudah dikonfigurasi untuk menerima semua kategori ini
+4. Aplikasi siap digunakan untuk input data barang dengan kategori yang sesuai
+
+Catatan: Aplikasi sudah berjalan dan database berhasil diinisialisasi dengan struktur kosong yang siap menerima data barang dengan kategori-kategori tersebut.

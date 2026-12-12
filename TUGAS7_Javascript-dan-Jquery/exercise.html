@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Latihan JavaScript & CSS</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f0f4f8;
+      padding: 40px;
+      color: #333;
+    }
+
+    h2 {
+      color: #2c3e50;
+    }
+
+    .section {
+      background-color: #ffffff;
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 30px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    label {
+      margin-right: 10px;
+    }
+
+    input[type="number"] {
+      width: 60px;
+      padding: 5px;
+      margin-right: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    button {
+      padding: 8px 16px;
+      background-color: #3498db;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-right: 10px;
+    }
+
+    button:hover {
+      background-color: #2980b9;
+    }
+
+    #hasil {
+      margin-top: 10px;
+      font-weight: bold;
+    }
+
+    #myBox {
+      padding: 20px;
+      background-color: white;
+      border: 2px dashed #ccc;
+      border-radius: 10px;
+      transition: all 0.3s ease;
+      text-align: left;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="section">
+    <h2>Penjumlahan Bilangan Ganjil</h2>
+    <label>Min: <input type="number" id="minInput"></label>
+    <label>Max: <input type="number" id="maxInput"></label>
+    <button onclick="hitungGanjil()">Hitung</button>
+    <p id="hasil">Hasil: -</p>
+  </div>
+
+  <div class="section">
+    <h2>Latihan CSS Interaktif</h2>
+    <div id="myBox">
+      Ini adalah contoh teks. Klik tombol di bawah untuk mengubah tampilan.
+    </div>
+    <br>
+    <button onclick="changeAlign()">Ubah Posisi Teks</button>
+    <button onclick="toggleColor()">Ubah Warna Latar</button>
+  </div>
+
+  <script>
+    function hitungGanjil() {
+      const min = parseInt(document.getElementById("minInput").value);
+      const max = parseInt(document.getElementById("maxInput").value);
+      let total = 0;
+      for (let i = min; i <= max; i++) {
+        if (i % 2 !== 0) {
+          total += i;
+        }
+      }
+      document.getElementById("hasil").textContent = `Hasil: ${total}`;
+    }
+
+    let alignState = "left";
+    function changeAlign() {
+      const box = document.getElementById("myBox");
+      if (alignState === "left") {
+        box.style.textAlign = "center";
+        alignState = "center";
+      } else if (alignState === "center") {
+        box.style.textAlign = "right";
+        alignState = "right";
+      } else {
+        box.style.textAlign = "left";
+        alignState = "left";
+      }
+    }
+
+    let isOriginalColor = true;
+    function toggleColor() {
+      const box = document.getElementById("myBox");
+      if (isOriginalColor) {
+        box.style.backgroundColor = "#d1f2eb"; // hijau muda
+      } else {
+        box.style.backgroundColor = "white";
+      }
+      isOriginalColor = !isOriginalColor;
+    }
+  </script>
+
+</body>
+</html>
+
